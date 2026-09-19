@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import paths = require("node-paths");
 import { nexusfork } from "../types";
 import events = require("events");
@@ -6,7 +5,7 @@ export declare enum ServiceState {
     Stopped = 0,
     Starting = 1,
     Started = 2,
-    Stopping = 3,
+    Stopping = 3
 }
 export declare abstract class Service extends events.EventEmitter implements Service {
     protected readonly _logger: nulllogger.INullLogger;

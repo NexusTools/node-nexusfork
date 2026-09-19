@@ -1,9 +1,8 @@
 "use strict";
 /// <reference types="node" />
-var nexusfork_1 = require("./src/nexusfork");
-var _ = require("lodash");
-var _export = function (config, cb) {
-    if (cb === void 0) { cb = _.noop; }
+const nexusfork_1 = require("./src/nexusfork");
+const _ = require("lodash");
+const _export = function (config, cb = _.noop) {
     if (_.isFunction(config)) {
         cb = config;
         config = undefined;
@@ -13,8 +12,8 @@ var _export = function (config, cb) {
         cb(err, nexusfork);
     });
 };
-var props = {};
-var loadables = [
+const props = {};
+const loadables = [
     [
         "service",
         ["Service", "SimpleCommService", "ServiceGroup"]
@@ -24,8 +23,8 @@ loadables.forEach(function (loadable) {
     loadable[1].forEach(function (key) {
         props[key] = {
             get: function () {
-                var mod = require(loadable[0]);
-                var clazz = mod[key];
+                const mod = require(loadable[0]);
+                const clazz = mod[key];
                 Object.defineProperty(_export, key, {
                     enumerable: true,
                     value: clazz

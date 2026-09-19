@@ -27,8 +27,9 @@ const start = function() {
 }
 
 process.on("message", function(msg) {
+    const message = msg as any;
     try {
-        switch(msg.cmd) {
+        switch(message.cmd) {
             case "exit":
                 process.exit(0);
                 break;
@@ -52,9 +53,10 @@ process.on("message", function(msg) {
                 logger.warn("Unhandled message", msg);
         }
     } catch(e) {
+        const err = e as Error;
         process.send({
             cmd: "error",
-            message: e.message
+            message: err.message
         });
     }
 });

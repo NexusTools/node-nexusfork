@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.NexusFork = void 0;
 const service_1 = require("./service");
 const logger = require("nulllogger");
 const paths = require("node-paths");
@@ -65,7 +66,8 @@ class NexusFork extends service_1.ServiceGroup {
     loadConfig(config, ...addons) {
         var rootPath;
         if (!config || _.isString(config)) {
-            rootPath = path.resolve(config || require.main.id);
+            const configPath = _.isString(config) ? config : (require.main && require.main.filename ? require.main.filename : process.cwd());
+            rootPath = path.resolve(configPath);
             config = require(path.resolve(rootPath, "package.json"));
         }
         else
@@ -165,6 +167,6 @@ class NexusFork extends service_1.ServiceGroup {
             });
     }
 }
-NexusFork.INSTALL_PATH = new paths(path.dirname(__dirname));
 exports.NexusFork = NexusFork;
+NexusFork.INSTALL_PATH = new paths(path.dirname(__dirname));
 //# sourceMappingURL=nexusfork.js.map

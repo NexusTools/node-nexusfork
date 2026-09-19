@@ -1,6 +1,27 @@
 import express = require("express");
 import { NexusFork } from "./src/nexusfork";
 
+declare global {
+    namespace nulllogger {
+        interface INullLogger {
+            info(...args: any[]): void;
+            warn(...args: any[]): void;
+            error(...args: any[]): void;
+            gears(...args: any[]): void;
+            extend(...args: any[]): INullLogger;
+            debug(...args: any[]): void;
+        }
+    }
+}
+
+declare module "nulllogger" {
+    const logger: {
+        new (...args: any[]): nulllogger.INullLogger;
+        (...args: any[]): nulllogger.INullLogger;
+    };
+    export = logger;
+}
+
 declare module nexusfork {
     export interface ServiceComm {
         emit(event: string, ...args: any[]): void;

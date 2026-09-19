@@ -1,5 +1,6 @@
 "use strict";
-exports.__esModule = true;
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = default_1;
 function default_1(req, res) {
     res.writeHead(200, {
         contentType: "text/plain"
@@ -10,5 +11,4 @@ function default_1(req, res) {
         res.end("" + result);
     });
 }
-exports["default"] = default_1;
 //# sourceMappingURL=test.js.map

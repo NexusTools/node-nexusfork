@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.DistributedService = exports.DistributedServiceImpl = exports.LocalService = exports.ClusterService = exports.BuiltInService = exports.ServiceGroup = exports.SimpleCommService = exports.Service = exports.ServiceState = void 0;
 const cluster = require("cluster");
 const events = require("events");
 const crypto = require("crypto");
@@ -13,7 +14,7 @@ var ServiceState;
     ServiceState[ServiceState["Starting"] = 1] = "Starting";
     ServiceState[ServiceState["Started"] = 2] = "Started";
     ServiceState[ServiceState["Stopping"] = 3] = "Stopping";
-})(ServiceState = exports.ServiceState || (exports.ServiceState = {}));
+})(ServiceState || (exports.ServiceState = ServiceState = {}));
 class Service extends events.EventEmitter {
     constructor(log, quiet = false) {
         super();
@@ -412,8 +413,8 @@ class ClusterService extends BuiltInService {
         });
     }
 }
-ClusterService.WORKER = path.resolve(__dirname, "worker.js");
 exports.ClusterService = ClusterService;
+ClusterService.WORKER = path.resolve(__dirname, "worker.js");
 class LocalService extends BuiltInService {
     constructor(service, commRegistry, log, paths, config) {
         super(service, commRegistry, log, paths, config);
@@ -445,5 +446,5 @@ class DistributedService extends ServiceGroup {
     }
 }
 exports.DistributedService = DistributedService;
-// TODO: Add CloudService for linking nexusfork instances together across servers 
+// TODO: Add CloudService for linking nexusfork instances together across servers
 //# sourceMappingURL=service.js.map

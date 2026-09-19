@@ -3,7 +3,7 @@ import { nexusfork } from "../../../types";
 
 export default class TestService extends SimpleCommService {
     private _queue: Function[] = [];
-    private _interval: NodeJS.Timer;
+    private _interval: ReturnType<typeof setInterval>;
     protected handleCommEmit(onerror: (err: Error) => void, event: string, ...args: any[]): void{
         this._logger.info(event, args);
     }
@@ -19,7 +19,7 @@ export default class TestService extends SimpleCommService {
         cb();
     }
     protected stop0(cb: (err?: Error) => void): void{
-        clearTimeout(this._interval);
+        clearTimeout(this._interval as ReturnType<typeof setTimeout>);
         delete this._queue;
         cb();
     }

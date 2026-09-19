@@ -26,8 +26,9 @@ const start = function () {
     }
 };
 process.on("message", function (msg) {
+    const message = msg;
     try {
-        switch (msg.cmd) {
+        switch (message.cmd) {
             case "exit":
                 process.exit(0);
                 break;
@@ -52,9 +53,10 @@ process.on("message", function (msg) {
         }
     }
     catch (e) {
+        const err = e;
         process.send({
             cmd: "error",
-            message: e.message
+            message: err.message
         });
     }
 });

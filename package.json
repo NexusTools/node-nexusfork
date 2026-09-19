@@ -8,7 +8,7 @@
         }
     ],
     "homepage": "https://nexustools.com/",
-    "version": "0.5.3",
+    "version": "0.5.4",
     "license": "Apache-2.0",
     "description": "Easily setup a cluster based http server using express and vhost.",
     "keywords": [
@@ -31,27 +31,60 @@
     },
     "main": "main.js",
     "scripts": {
-        "test": "mocha --bail --reporter spec --check-leaks test/ --timeout 5000",
-        "test-coverage": "istanbul cover node_modules/mocha/bin/_mocha -- --bail --reporter spec --check-leaks test/",
-        "test-travis": "istanbul cover node_modules/mocha/bin/_mocha --report lcovonly -- --reporter spec --check-leaks test/"
+        "build": "tsc --project tsconfig.json",
+        "test": "jest --runInBand",
+        "test:watch": "jest --watch"
     },
     "engines": {
-        "node": ">=6.11.4",
-        "npm": ">=3.0.0"
+        "node": ">=18",
+        "npm": ">=9"
+    },
+    "jest": {
+        "testEnvironment": "node",
+        "transform": {
+            "^.+\\.(ts|tsx)$": [
+                "babel-jest",
+                {
+                    "presets": [
+                        "@babel/preset-typescript"
+                    ],
+                    "plugins": [
+                        "@babel/plugin-transform-modules-commonjs"
+                    ]
+                }
+            ]
+        },
+        "testMatch": [
+            "**/test/tests.ts"
+        ],
+        "moduleFileExtensions": [
+            "js",
+            "json",
+            "ts"
+        ],
+        "testPathIgnorePatterns": [
+            "/node_modules/",
+            "\\.d\\.ts$"
+        ]
     },
     "dependencies": {
-        "argwrap": "^0.0.4",
-        "express": "^4.15.2",
-        "lodash": "^4.17.4",
+        "async": "^3.2.6",
+        "express": "^5.1.0",
+        "lodash": "^4.17.25",
         "node-paths": "^0.2.2",
-        "nulllogger": "^0.5.2"
+        "nulllogger": "^1.0.2"
     },
     "devDependencies": {
-        "@types/node": "^8.0.34",
-        "@types/async": "^2.0.44",
-        "@types/express": "^4.0.37",
-        "@types/lodash": "^4.14.77",
-        "istanbul": "^0.4.5",
-        "mocha": "^3.2.0"
+        "@babel/core": "^7.28.0",
+        "@babel/plugin-transform-modules-commonjs": "^7.28.0",
+        "@babel/preset-typescript": "^7.28.0",
+        "@types/async": "^3.2.26",
+        "@types/express": "^5.0.6",
+        "@types/jest": "^30.0.0",
+        "@types/lodash": "^4.17.25",
+        "@types/node": "^26.6.2",
+        "babel-jest": "^30.5.2",
+        "jest": "^30.5.2",
+        "typescript": "^7.0.2"
     }
 }

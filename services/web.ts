@@ -2,7 +2,7 @@ import internal = require("../internal/handler");
 import { Service } from "../src/service";
 import { nexusfork } from "../types";
 import express = require("express");
-import argwrap = require("argwrap");
+import argwrap = require("../internal/argwrap");
 import async = require("async");
 import http = require("http");
 import _ = require("lodash");
@@ -265,9 +265,9 @@ export default class WebService extends Service {
                         else if(ready) {
                             async.eachSeries(hoststack, function(impl, cb) {
                                 try {
-                                    impl(req, res, cb);
+                                    (impl as any)(req, res, cb as any);
                                 } catch(e) {
-                                    cb(e);
+                                    cb(e as any);
                                 }
                             }, function(err) {
                                 if(err) {
@@ -327,9 +327,9 @@ export default class WebService extends Service {
                             handler = (req, res, next) => {
                                 async.eachSeries(hoststack, function(impl, cb) {
                                     try {
-                                        impl(req, res, cb);
+                                        (impl as any)(req, res, cb as any);
                                     } catch(e) {
-                                        cb(e);
+                                        cb(e as any);
                                     }
                                 }, function(err) {
                                     if(err)

@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const internal = require("../internal/handler");
 const service_1 = require("../src/service");
 const express = require("express");
-const argwrap = require("argwrap");
+const argwrap = require("../internal/argwrap");
 const async = require("async");
 const http = require("http");
 const _ = require("lodash");

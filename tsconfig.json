@@ -1,14 +1,22 @@
 {
     "compileOnSave": true,
     "compilerOptions": {
-        "target": "es6",
-        "declaration": true,
+        "target": "es2020",
+        "lib": ["es2020", "dom"],
         "module": "commonjs",
+        "declaration": true,
         "preserveConstEnums": true,
-        "sourceMap": true
+        "sourceMap": true,
+        "strict": false,
+        "noImplicitAny": false,
+        "strictNullChecks": false,
+        "skipLibCheck": true,
+        "esModuleInterop": true,
+        "types": ["node", "jest"]
     },
     "files": [
         "index.ts",
+        "types.d.ts",
         "test/tests.ts"
     ],
     "include": [

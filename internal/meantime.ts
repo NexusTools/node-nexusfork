@@ -5,7 +5,7 @@
         if(seconds <= 0) {
             timer.innerHTML = "Reloading";
             clearInterval(interval);
-            location.reload(true);
+            location.reload();
         } else {
             var minutes = Math.floor(seconds / 60);
             timer.innerHTML = minutes ? (minutes + "m " + (seconds % 60) + "s") : ((seconds % 60) + "s");

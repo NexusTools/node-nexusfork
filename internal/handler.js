@@ -1,12 +1,12 @@
 "use strict";
-var path = require("path");
-var fs = require("fs");
-var template = fs.readFileSync(path.resolve(__dirname, "template.html"), "utf8");
-var extras_meantime_head = "<h2>In the meantime you can:</h2><ul><li><a href='javascript:location.reload(true);void();'>Reload the page <sup id='timer'></sup></a></li>";
-var extras_foot = '<li><a target="_blank" href="//reddit.com/r/todayilearned">Learn something new on reddit.</a></li><li><a target="_blank" href="//imgur.com">Browse imgur.</a></li></ul>';
-var extras_meantime = extras_meantime_head + extras_foot;
-var meantime_footer = "<script>" + fs.readFileSync(path.resolve(__dirname, "meantime.js"), "utf8") + "</script>";
-var defaults = {
+const path = require("path");
+const fs = require("fs");
+const template = fs.readFileSync(path.resolve(__dirname, "template.html"), "utf8");
+const extras_meantime_head = "<h2>In the meantime you can:</h2><ul><li><a href='javascript:location.reload(true);void();'>Reload the page <sup id='timer'></sup></a></li>";
+const extras_foot = '<li><a target="_blank" href="//reddit.com/r/todayilearned">Learn something new on reddit.</a></li><li><a target="_blank" href="//imgur.com">Browse imgur.</a></li></ul>';
+const extras_meantime = extras_meantime_head + extras_foot;
+const meantime_footer = "<script>" + fs.readFileSync(path.resolve(__dirname, "meantime.js"), "utf8") + "</script>";
+const defaults = {
     "403": {
         title: "Permission denied",
         message: "You do not have permission to access the content for the requested URL.",

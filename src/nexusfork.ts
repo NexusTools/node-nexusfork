@@ -69,7 +69,8 @@ export class NexusFork extends ServiceGroup {
     loadConfig(config?: string|nexusfork.Config, ...addons: string[]) {
         var rootPath: string;
         if (!config || _.isString(config)) {
-            rootPath = path.resolve(config || require.main.id);
+            const configPath = _.isString(config) ? config : (require.main && require.main.filename ? require.main.filename : process.cwd());
+            rootPath = path.resolve(configPath);
             config = require(path.resolve(rootPath, "package.json"));
         } else
             rootPath = process.cwd();

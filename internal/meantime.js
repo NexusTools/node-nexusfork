@@ -1,3 +1,4 @@
+"use strict";
 (function () {
     var seconds = 900, interval;
     var timer = document.getElementById("timer");
@@ -5,7 +6,7 @@
         if (seconds <= 0) {
             timer.innerHTML = "Reloading";
             clearInterval(interval);
-            location.reload(true);
+            location.reload();
         }
         else {
             var minutes = Math.floor(seconds / 60);
